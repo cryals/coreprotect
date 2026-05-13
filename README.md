@@ -23,7 +23,9 @@ For a detailed description of the plugin, please visit [coreprotect.net](https:/
 
 Builds
 ------
-CoreProtect targets Minecraft 1.21.11 and requires JDK 25 for compilation.
+CoreProtect targets Minecraft 1.21.11 and runs on Java 21+.
+
+The 1.21.11 Paper API dependency is published with Java 25 bytecode, so build the project with JDK 25. The plugin jar itself is compiled with `--release 21` for Java 21 server compatibility.
 
 Run `mvn -DskipTests package` to create the universal plugin jar and platform-named copies for Bukkit, Folia, Paper, Purpur, and Spigot in `target/builds/`.
 
