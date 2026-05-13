@@ -6,9 +6,11 @@
   <properties>
     <project.branch></project.branch>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <minecraft.version>1.21.11</minecraft.version>
+    <paper.api.version>1.21.11-R0.1-SNAPSHOT</paper.api.version>
     <skipTests>true</skipTests>
-    <maven.compiler.source>11</maven.compiler.source>
-    <maven.compiler.target>11</maven.compiler.target>
+    <maven.compiler.source>25</maven.compiler.source>
+    <maven.compiler.target>25</maven.compiler.target>
   </properties>
   <build>
     <resources>
@@ -28,8 +30,8 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.15.0</version>
         <configuration>
-          <source>11</source>
-          <target>11</target>
+          <source>${maven.compiler.source}</source>
+          <target>${maven.compiler.target}</target>
         </configuration>
         <executions>
           <execution>
@@ -122,6 +124,29 @@
         </configuration>
       </plugin>
       <plugin>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.2.0</version>
+        <executions>
+          <execution>
+            <id>platform-builds</id>
+            <phase>package</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <mkdir dir="${project.build.directory}/builds"/>
+                <copy file="${project.build.directory}/${project.build.finalName}.jar" tofile="${project.build.directory}/builds/CoreProtect-${project.version}-mc${minecraft.version}-Bukkit.jar"/>
+                <copy file="${project.build.directory}/${project.build.finalName}.jar" tofile="${project.build.directory}/builds/CoreProtect-${project.version}-mc${minecraft.version}-Folia.jar"/>
+                <copy file="${project.build.directory}/${project.build.finalName}.jar" tofile="${project.build.directory}/builds/CoreProtect-${project.version}-mc${minecraft.version}-Paper.jar"/>
+                <copy file="${project.build.directory}/${project.build.finalName}.jar" tofile="${project.build.directory}/builds/CoreProtect-${project.version}-mc${minecraft.version}-Purpur.jar"/>
+                <copy file="${project.build.directory}/${project.build.finalName}.jar" tofile="${project.build.directory}/builds/CoreProtect-${project.version}-mc${minecraft.version}-Spigot.jar"/>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
         <version>3.6.2</version>
@@ -131,6 +156,9 @@
             <goals><goal>enforce</goal></goals>
             <configuration>
               <rules>
+                <requireJavaVersion>
+                  <version>[25,)</version>
+                </requireJavaVersion>
                 <requireNoRepositories>
                   <allowedRepositories>
                     <allowedRepository>central</allowedRepository>
@@ -224,7 +252,7 @@
     <dependency>
       <groupId>io.papermc.paper</groupId>
       <artifactId>paper-api</artifactId>
-      <version>26.1.2.build.9-alpha</version>
+      <version>${paper.api.version}</version>
       <scope>provided</scope>
     </dependency>
     <dependency>

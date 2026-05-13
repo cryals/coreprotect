@@ -36,7 +36,9 @@ public class VersionCheckService {
             String minimumVersion = bukkitVersion[0] + "." + bukkitVersion[1];
             String currentVersion = minimumVersion + (bukkitVersion.length > 2 && bukkitVersion[2].matches("\\d+") ? "." + bukkitVersion[2] : "");
 
-            if (VersionUtils.newVersion(minimumVersion, ConfigHandler.MINECRAFT_VERSION)) {
+            String requiredVersion = ConfigHandler.MINECRAFT_VERSION;
+            String versionToCheck = requiredVersion.split("\\.").length > 2 ? currentVersion : minimumVersion;
+            if (VersionUtils.newVersion(versionToCheck, requiredVersion)) {
                 Chat.console(Phrase.build(Phrase.VERSION_REQUIRED, "Minecraft", ConfigHandler.MINECRAFT_VERSION));
                 return false;
             }

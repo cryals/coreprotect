@@ -21,6 +21,12 @@ For a detailed description of the plugin, please visit [coreprotect.net](https:/
 | Downloads for MC 1.14 - 26.1: | [coreprotect.net/latest](https://coreprotect.net/latest/) |
 | Downloads for MC 1.8 - 1.12: | [coreprotect.net/legacy](https://coreprotect.net/legacy/) |
 
+Builds
+------
+CoreProtect targets Minecraft 1.21.11 and requires JDK 25 for compilation.
+
+Run `mvn -DskipTests package` to create the universal plugin jar and platform-named copies for Bukkit, Folia, Paper, Purpur, and Spigot in `target/builds/`.
+
 bStats
 ------
 [![bStats Graph Data](https://bstats.org/signatures/bukkit/CoreProtect.svg)](https://bstats.org/plugin/bukkit/CoreProtect)
